@@ -1,15 +1,14 @@
 package com.xaglo.service;
 
-import com.xaglo.model.Obligation;
+import com.xaglo.model.CurrentObligation;
 
 import java.util.List;
 
 public interface IObligationService {
 
-   public List<Obligation> findAll();
+public List<CurrentObligation> findAll();
 	
-	// May 20th, 2026
-	public int getTheCurrentRowCount( );
+public int getTheCurrentRowCount( );
 	
 }
 

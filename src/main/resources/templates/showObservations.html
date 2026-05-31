@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Cities</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+
+    <body>
+        <h2>List of Observations</h2>
+
+        <table>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Balance</th>
+                <th>Active</th>
+                <th>Deadline</th>
+                <th>Note</th>
+            </tr>
+
+            <tr th:each="observation : ${observations}">
+                <td th:text="${observation.obid}">Id</td>
+                <td th:text="${observation.name}">Name</td>
+                <td th:text="${observation.balance}">Balance</td>
+                <td th:text="${observation.active}">Active</td>
+                <td th:text="${observation.deadline}">Deadline</td>
+                <td th:text="${observation.note}">Note</td>
+            </tr>
+        </table>
+
+    </body>
+</html>
