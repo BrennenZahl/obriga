@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Soft gradient background matching the image */
+            background: linear-gradient(135deg, #e0eafd 0%, #e8f5f6 50%, #dcf0f1 100%);
+            padding: 20px;
+        }
+
+        /* Main Container Card */
+        .auth-container {
+            background-color: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            display: flex;
+            width: 100%;
+            max-width: 900px;
+            min-height: 550px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Split Sections */
+        .auth-section {
+            flex: 1;
+            padding: 50px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Vertical Divider */
+        .auth-section.login {
+            border-right: 1px solid #e2e8f0;
+        }
+
+        /* Typography */
+        .section-tag {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #1a202c;
+            margin-bottom: 6px;
+        }
+
+        h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 30px;
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .form-group i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+            font-size: 16px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            color: #334155;
+            transition: border-color 0.2s;
+        }
+
+        /* Indent text for sections with icons */
+        .has-icon .form-control {
+            padding-left: 44px;
+        }
+
+        .form-control::placeholder {
+            color: #94a3b8;
+        }
+
+        .form-control:focus {
+            border-color: #64748b;
+        }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-login {
+            background-color: #4475be;
+        }
+
+        .btn-register {
+            background-color: #439690;
+        }
+
+        /* Links & Footer Text */
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #4a5568;
+        }
+
+        .form-footer a {
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .login .form-footer a {
+            color: #4475be;
+        }
+
+        .register .form-footer a {
+            color: #439690;
+        }
+
+        .forgot-password {
+            display: block;
+            text-align: center;
+            margin-top: 16px;
+            font-size: 14px;
+            text-decoration: none;
+            color: #4475be;
+            font-weight: 500;
+        }
+
+        /* Responsive Design for smaller screens */
+        @media (max-width: 768px) {
+            .auth-container {
+                flex-direction: column;
+                max-width: 450px;
+            }
+            .auth-section.login {
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+            }
+            .auth-section {
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+        
+        <div class="auth-section login">
+            <span class="section-tag">Login</span>
+            <h2>Welcome Back!</h2>
+            
+            <form action="#" method="POST">
+                <div class="form-group has-icon">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" class="form-control" placeholder="Email Address" required>
+                </div>
+                
+                <div class="form-group has-icon">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" class="form-control" placeholder="Password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-login">Login</button>
+                
+                <a href="#" class="forgot-password">Forgot Password?</a>
+                
+                <div class="form-footer">
+                    Don't have an account? <a href="#">Register</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="auth-section register">
+            <span class="section-tag">Registration</span>
+            <h2>Create Account</h2>
+            
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <input type="text" class="form-control" placeholder="Full Name" required>
+                </div>
+                
+                <div class="form-group">
+                    <input type="email" class="form-control" placeholder="Email Address" required>
+                </div>
+                
+                <div class="form-group">
+                    <input type="password" class="form-control" placeholder="Password" required>
+                </div>
+                
+                <div class="form-group">
+                    <input type="password" class="form-control" placeholder="Confirm Password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-register">Register</button>
+                
+                <div class="form-footer">
+                    Already have an account? <a href="#">Login</a>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>
